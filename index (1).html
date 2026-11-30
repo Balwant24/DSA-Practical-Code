@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Practical Lab | C++</title>
+<style>
+:root{--bg:#0b1120;--panel:#131c2e;--panel2:#18243a;--text:#eaf0ff;--muted:#a7b5ce;--accent:#6ee7b7;--line:#293751}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;line-height:1.6}
+header{padding:44px 20px 28px;background:linear-gradient(135deg,#101b30,#16314a);border-bottom:1px solid var(--line)}
+.wrap{max-width:1050px;margin:auto}.tag{color:var(--accent);font-weight:800;letter-spacing:2px;font-size:.78rem}h1{font-size:clamp(2rem,5vw,3rem);margin:.3em 0}header p{color:var(--muted);max-width:700px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:13px 15px;border-radius:10px}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:9px}button:hover{border-color:var(--accent)}.nav{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 25px}.nav a{text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:.9rem}
+main{padding:25px 20px}.practical{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin:22px 0;scroll-margin-top:15px}.card-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.num{color:var(--accent);font-weight:800;letter-spacing:1px}.unit{color:var(--muted);font-size:.9rem}h2{margin:.5em 0;font-size:1.5rem}.aim{color:#c9d5e9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pane{background:var(--panel2);border:1px solid var(--line);padding:16px;border-radius:12px}h3{margin:0 0 10px;font-size:1.05rem}ol{padding-left:22px}li{margin:7px 0}.code-head{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}pre{overflow:auto;white-space:pre-wrap;word-break:normal;border-radius:12px;padding:16px;font-size:.9rem}.code{background:#080d16;border:1px solid #23334d;color:#d9e7ff}.output{background:#0d1523;color:#b9f6d5}.copy{color:var(--accent)}.empty{display:none;text-align:center;color:var(--muted);padding:20px}footer{text-align:center;padding:35px;color:var(--muted)}@media(max-width:700px){.grid{grid-template-columns:1fr}.practical{padding:16px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="tag">COLLEGE PRACTICAL COMPANION</div><h1>DSA Practical Lab <span style="color:var(--accent)">C++</span></h1>
+<p>All 9 practicals from your schedule—aim, stepwise algorithm, complete C++ program, sample output and complexity. Ready for lab practice and viva revision.</p>
+<div class="toolbar"><input id="search" placeholder="Search practical (BST, stack, sort...)" oninput="filterCards()"><button onclick="toggleAll(true)">Expand by browsing</button></div>
+<div class="nav"><a href="#p1">Practical 1</a><a href="#p2">Practical 2</a><a href="#p3">Practical 3</a><a href="#p4">Practical 4</a><a href="#p5">Practical 5</a><a href="#p6">Practical 6</a><a href="#p7">Practical 7</a><a href="#p8">Practical 8</a><a href="#p9">Practical 9</a></div></div></header>
+<main class="wrap">
+<section class="practical" id="p1" data-search="reverse a number &amp; measure execution time unit 1 · group a">
+ <div class="card-head"><span class="num">PRACTICAL 01</span><span class="unit">Unit 1 · Group A</span></div>
+ <h2>Reverse a Number &amp; Measure Execution Time</h2>
+ <p class="aim"><b>Aim:</b> Reverse the digits of an integer and measure execution time using chrono. Discuss time and space complexity.</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Read integer n.</li><li>Initialize reverse = 0.</li><li>Repeat while n != 0: extract digit n % 10; update reverse = reverse * 10 + digit; divide n by 10.</li><li>Display reversed number.</li><li>Use chrono to measure elapsed time for the reversal operation.</li></ol>
+  <h3>Complexity</h3><p>Time: O(d), where d is the number of digits. Space: O(1).</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">Enter a number: 12345
+Reverse = 54321
+Execution time: (varies) ns</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+#include &lt;chrono&gt;
+using namespace std;
+using namespace chrono;
+
+int reverseNumber(int n) {
+    int rev = 0;
+    while (n != 0) {
+        int digit = n % 10;
+        rev = rev * 10 + digit;
+        n /= 10;
+    }
+    return rev;
+}
+
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; n;
+
+    auto start = high_resolution_clock::now();
+    int rev = reverseNumber(n);
+    auto stop = high_resolution_clock::now();
+
+    cout &lt;&lt; &quot;Reverse = &quot; &lt;&lt; rev &lt;&lt; endl;
+    auto duration = duration_cast&lt;nanoseconds&gt;(stop - start);
+    cout &lt;&lt; &quot;Execution time: &quot; &lt;&lt; duration.count() &lt;&lt; &quot; ns&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p2" data-search="selection sort (display passes) unit 2 · group b (1)">
+ <div class="card-head"><span class="num">PRACTICAL 02</span><span class="unit">Unit 2 · Group B (1)</span></div>
+ <h2>Selection Sort (Display Passes)</h2>
+ <p class="aim"><b>Aim:</b> Sort an array in ascending order using Selection Sort and display the array after each pass.</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Read n and the array.</li><li>For each position i, find the minimum element from i to n−1.</li><li>Swap the minimum element with a[i].</li><li>Display the array after each pass.</li><li>Stop after n−1 passes.</li></ol>
+  <h3>Complexity</h3><p>Time: O(n²) in all cases. Space: O(1).</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">Enter number of elements: 5
+Enter elements: 64 25 12 22 11
+Pass 1: 11 25 12 22 64
+Pass 2: 11 12 25 22 64
+Pass 3: 11 12 22 25 64
+Pass 4: 11 12 22 25 64
+Sorted array: 11 12 22 25 64</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[100], n;
+    cout &lt;&lt; &quot;Enter number of elements: &quot;;
+    cin &gt;&gt; n;
+    cout &lt;&lt; &quot;Enter elements: &quot;;
+    for (int i = 0; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; j++)
+            if (a[j] &lt; a[minIndex]) minIndex = j;
+
+        swap(a[i], a[minIndex]);
+        cout &lt;&lt; &quot;Pass &quot; &lt;&lt; i + 1 &lt;&lt; &quot;: &quot;;
+        for (int k = 0; k &lt; n; k++) cout &lt;&lt; a[k] &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+    cout &lt;&lt; &quot;Sorted array: &quot;;
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p3" data-search="hash table – division modulo method unit 2 · group b (2)">
+ <div class="card-head"><span class="num">PRACTICAL 03</span><span class="unit">Unit 2 · Group B (2)</span></div>
+ <h2>Hash Table – Division Modulo Method</h2>
+ <p class="aim"><b>Aim:</b> Insert keys into a hash table using h(key) = key mod table_size. Linear probing is used to resolve collisions.</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Create a hash table initialized with −1 (empty).</li><li>For each key, calculate index = key % table_size.</li><li>If occupied, move to the next slot (linear probing) until an empty slot is found.</li><li>Insert the key and display the table.</li></ol>
+  <h3>Complexity</h3><p>Average insertion: O(1); worst case: O(n). Space: O(m), where m is table size.</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">How many keys? 4
+Enter key: 23
+Enter key: 43
+Enter key: 13
+Enter key: 27
+Hash Table:
+0 : -1
+1 : -1
+2 : -1
+3 : 23
+4 : 43
+5 : 13
+6 : -1
+7 : 27
+8 : -1
+9 : -1</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    const int SIZE = 10;
+    int table[SIZE];
+    for (int i = 0; i &lt; SIZE; i++) table[i] = -1;
+
+    int n, key;
+    cout &lt;&lt; &quot;How many keys? &quot;;
+    cin &gt;&gt; n;
+
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; &quot;Enter key: &quot;;
+        cin &gt;&gt; key;
+        int index = key % SIZE;
+        int start = index;
+
+        while (table[index] != -1) {
+            index = (index + 1) % SIZE;
+            if (index == start) {
+                cout &lt;&lt; &quot;Hash table full!&quot; &lt;&lt; endl;
+                break;
+            }
+        }
+        if (table[index] == -1) table[index] = key;
+    }
+
+    cout &lt;&lt; &quot;\\nHash Table (index : value)\\n&quot;;
+    for (int i = 0; i &lt; SIZE; i++)
+        cout &lt;&lt; i &lt;&lt; &quot; : &quot; &lt;&lt; table[i] &lt;&lt; endl;
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p4" data-search="infix to postfix conversion &amp; evaluation using stack unit 3 · group c (1)">
+ <div class="card-head"><span class="num">PRACTICAL 04</span><span class="unit">Unit 3 · Group C (1)</span></div>
+ <h2>Infix to Postfix Conversion &amp; Evaluation using Stack</h2>
+ <p class="aim"><b>Aim:</b> Convert an infix expression with single-digit operands to postfix and evaluate the postfix expression using a stack.</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Scan infix expression left to right.</li><li>Operands go directly to postfix.</li><li>Push &#x27;(&#x27; onto stack; on &#x27;)&#x27;, pop until &#x27;(&#x27; is removed.</li><li>For an operator, pop operators with greater or equal precedence, then push current operator.</li><li>Pop remaining operators to form postfix.</li><li>Evaluate postfix: push operands; for each operator pop b then a, compute a op b, and push result.</li></ol>
+  <h3>Complexity</h3><p>Time: O(n). Space: O(n) for the operator/evaluation stacks.</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">Enter infix (single-digit operands): 2+3*4
+Postfix: 234*+
+Result: 14</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int prec(char op) {
+    if (op == &#x27;^&#x27;) return 3;
+    if (op == &#x27;*&#x27; || op == &#x27;/&#x27;) return 2;
+    if (op == &#x27;+&#x27; || op == &#x27;-&#x27;) return 1;
+    return 0;
+}
+
+string toPostfix(string infix) {
+    stack&lt;char&gt; s;
+    string out;
+    for (char c : infix) {
+        if (isdigit(c)) out += c;
+        else if (c == &#x27;(&#x27;) s.push(c);
+        else if (c == &#x27;)&#x27;) {
+            while (!s.empty() &amp;&amp; s.top() != &#x27;(&#x27;) {
+                out += s.top(); s.pop();
+            }
+            if (!s.empty()) s.pop();
+        } else {
+            while (!s.empty() &amp;&amp; s.top() != &#x27;(&#x27; &amp;&amp; prec(s.top()) &gt;= prec(c)) {
+                out += s.top(); s.pop();
+            }
+            s.push(c);
+        }
+    }
+    while (!s.empty()) { out += s.top(); s.pop(); }
+    return out;
+}
+
+int evaluate(string postfix) {
+    stack&lt;int&gt; s;
+    for (char c : postfix) {
+        if (isdigit(c)) s.push(c - &#x27;0&#x27;);
+        else {
+            int b = s.top(); s.pop();
+            int a = s.top(); s.pop();
+            switch (c) {
+                case &#x27;+&#x27;: s.push(a + b); break;
+                case &#x27;-&#x27;: s.push(a - b); break;
+                case &#x27;*&#x27;: s.push(a * b); break;
+                case &#x27;/&#x27;: s.push(a / b); break;
+            }
+        }
+    }
+    return s.top();
+}
+
+int main() {
+    string exp;
+    cout &lt;&lt; &quot;Enter infix (single-digit operands): &quot;;
+    cin &gt;&gt; exp;
+    string postfix = toPostfix(exp);
+    cout &lt;&lt; &quot;Postfix: &quot; &lt;&lt; postfix &lt;&lt; endl;
+    cout &lt;&lt; &quot;Result: &quot; &lt;&lt; evaluate(postfix) &lt;&lt; endl;
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p5" data-search="priority queue using array unit 3 · group c (2)">
+ <div class="card-head"><span class="num">PRACTICAL 05</span><span class="unit">Unit 3 · Group C (2)</span></div>
+ <h2>Priority Queue using Array</h2>
+ <p class="aim"><b>Aim:</b> Implement a priority queue in an array. Larger priority value is treated as higher priority; deletion removes the highest-priority element.</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Store each item with its priority.</li><li>Insert the new pair into the array.</li><li>Display all elements with priorities.</li><li>For deletion, find the element with the maximum priority and remove it by shifting later entries left.</li><li>Repeat until exit.</li></ol>
+  <h3>Complexity</h3><p>Insertion: O(1). Delete highest priority: O(n). Display: O(n). Space: O(n).</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">1.Insert 2.Delete highest priority 3.Display 0.Exit: 1
+Value and priority: 50 2
+Inserted.
+... (menu continues)</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+struct Item { int value, priority; };
+Item q[100];
+int countItems = 0;
+
+void insertItem(int value, int priority) {
+    if (countItems == 100) { cout &lt;&lt; &quot;Queue full\\n&quot;; return; }
+    q[countItems++] = {value, priority};
+    cout &lt;&lt; &quot;Inserted.\\n&quot;;
+}
+
+void deleteHighest() {
+    if (countItems == 0) { cout &lt;&lt; &quot;Queue empty\\n&quot;; return; }
+    int best = 0;
+    for (int i = 1; i &lt; countItems; i++)
+        if (q[i].priority &gt; q[best].priority) best = i;
+
+    cout &lt;&lt; &quot;Deleted: &quot; &lt;&lt; q[best].value &lt;&lt; endl;
+    for (int i = best; i &lt; countItems - 1; i++) q[i] = q[i + 1];
+    countItems--;
+}
+
+void display() {
+    if (countItems == 0) { cout &lt;&lt; &quot;Queue empty\\n&quot;; return; }
+    for (int i = 0; i &lt; countItems; i++)
+        cout &lt;&lt; &quot;Value=&quot; &lt;&lt; q[i].value &lt;&lt; &quot; Priority=&quot; &lt;&lt; q[i].priority &lt;&lt; endl;
+}
+
+int main() {
+    int choice, value, priority;
+    do {
+        cout &lt;&lt; &quot;\\n1.Insert 2.Delete highest priority 3.Display 0.Exit: &quot;;
+        cin &gt;&gt; choice;
+        if (choice == 1) {
+            cout &lt;&lt; &quot;Value and priority: &quot;;
+            cin &gt;&gt; value &gt;&gt; priority;
+            insertItem(value, priority);
+        } else if (choice == 2) deleteHighest();
+        else if (choice == 3) display();
+    } while (choice != 0);
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p6" data-search="search in a singly linked list unit 4 · group d (1)">
+ <div class="card-head"><span class="num">PRACTICAL 06</span><span class="unit">Unit 4 · Group D (1)</span></div>
+ <h2>Search in a Singly Linked List</h2>
+ <p class="aim"><b>Aim:</b> Create a singly linked list, search for a given key, and display its position.</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Create nodes and link them sequentially.</li><li>Read the key to search.</li><li>Traverse from head, comparing each node&#x27;s data with key.</li><li>If found, print its position; otherwise print not found.</li></ol>
+  <h3>Complexity</h3><p>Time: O(n) worst case. Space: O(1) auxiliary space (list storage O(n)).</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">Number of nodes: 5
+10 20 30 40 50
+Search key: 40
+Found at position 4</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+    Node(int x) : data(x), next(nullptr) {}
+};
+
+int main() {
+    Node *head = nullptr, *tail = nullptr;
+    int n, x, key;
+    cout &lt;&lt; &quot;Number of nodes: &quot;;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) {
+        cin &gt;&gt; x;
+        Node* node = new Node(x);
+        if (!head) head = tail = node;
+        else { tail-&gt;next = node; tail = node; }
+    }
+
+    cout &lt;&lt; &quot;Search key: &quot;;
+    cin &gt;&gt; key;
+    Node* cur = head;
+    int pos = 1;
+    while (cur &amp;&amp; cur-&gt;data != key) {
+        cur = cur-&gt;next;
+        pos++;
+    }
+    if (cur) cout &lt;&lt; &quot;Found at position &quot; &lt;&lt; pos &lt;&lt; endl;
+    else cout &lt;&lt; &quot;Element not found&quot; &lt;&lt; endl;
+
+    while (head) { Node* t = head; head = head-&gt;next; delete t; }
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p7" data-search="delete nodes from a doubly linked list unit 4 · group d (2)">
+ <div class="card-head"><span class="num">PRACTICAL 07</span><span class="unit">Unit 4 · Group D (2)</span></div>
+ <h2>Delete Nodes from a Doubly Linked List</h2>
+ <p class="aim"><b>Aim:</b> Delete a node from the beginning, a specified position, or the end of a doubly linked list.</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Build a doubly linked list using prev and next pointers.</li><li>For deletion at beginning, move head to head-&gt;next and update prev.</li><li>For deletion at end, move tail to tail-&gt;prev and update next.</li><li>For deletion at position, traverse to node and connect its previous and next nodes.</li><li>Handle empty list and invalid position; display list.</li></ol>
+  <h3>Complexity</h3><p>Deletion at beginning/end: O(1) with head/tail. At given position: O(n) traversal. Space: O(1) auxiliary.</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">Number of nodes: 4
+Enter values: 10 20 30 40
+10 &lt;-&gt; 20 &lt;-&gt; 30 &lt;-&gt; 40 &lt;-&gt; NULL
+Enter position: 3
+Deleted 30
+10 &lt;-&gt; 20 &lt;-&gt; 40 &lt;-&gt; NULL</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node *prev, *next;
+    Node(int x) : data(x), prev(nullptr), next(nullptr) {}
+};
+
+Node *head = nullptr, *tail = nullptr;
+
+void append(int x) {
+    Node* n = new Node(x);
+    if (!head) head = tail = n;
+    else { tail-&gt;next = n; n-&gt;prev = tail; tail = n; }
+}
+
+void deleteAt(int pos) {
+    if (!head || pos &lt; 1) { cout &lt;&lt; &quot;Invalid deletion\\n&quot;; return; }
+    Node* cur = head;
+    for (int i = 1; cur &amp;&amp; i &lt; pos; i++) cur = cur-&gt;next;
+    if (!cur) { cout &lt;&lt; &quot;Position out of range\\n&quot;; return; }
+    if (cur == head) head = cur-&gt;next;
+    if (cur == tail) tail = cur-&gt;prev;
+    if (cur-&gt;prev) cur-&gt;prev-&gt;next = cur-&gt;next;
+    if (cur-&gt;next) cur-&gt;next-&gt;prev = cur-&gt;prev;
+    cout &lt;&lt; &quot;Deleted &quot; &lt;&lt; cur-&gt;data &lt;&lt; endl;
+    delete cur;
+}
+
+void display() {
+    for (Node* p = head; p; p = p-&gt;next) cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &lt;-&gt; &quot;;
+    cout &lt;&lt; &quot;NULL\\n&quot;;
+}
+
+int main() {
+    int n, x, pos;
+    cout &lt;&lt; &quot;Number of nodes: &quot;;
+    cin &gt;&gt; n;
+    cout &lt;&lt; &quot;Enter values: &quot;;
+    while (n--) { cin &gt;&gt; x; append(x); }
+    display();
+
+    cout &lt;&lt; &quot;Delete beginning (1), position, or end? Enter position: &quot;;
+    cin &gt;&gt; pos; // 1=beginning; last position=end
+    deleteAt(pos);
+    display();
+
+    while (head) deleteAt(1);
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p8" data-search="binary search tree (insert, delete, search &amp; longest path) unit 5 · group e">
+ <div class="card-head"><span class="num">PRACTICAL 08</span><span class="unit">Unit 5 · Group E</span></div>
+ <h2>Binary Search Tree (Insert, Delete, Search &amp; Longest Path)</h2>
+ <p class="aim"><b>Aim:</b> Create a BST and perform insertion, searching, deletion, inorder traversal, and determine its height (longest root-to-leaf path).</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Insert: smaller keys go left; larger keys go right.</li><li>Search: compare key at each node and move left/right.</li><li>Delete: handle leaf, one child, or two children (replace with inorder successor).</li><li>Inorder traversal prints keys in sorted order.</li><li>Height is 1 + maximum height of left and right subtrees; empty tree height 0.</li></ol>
+  <h3>Complexity</h3><p>Average insert/search/delete: O(log n); worst case O(n). Height traversal: O(n).</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">How many values? 6
+Enter values: 50 30 70 20 40 60
+Inorder: 20 30 40 50 60 70
+Height (nodes on longest path): 3
+Search key: 40
+Found
+Key to delete: 30
+Inorder after deletion: 20 40 50 60 70</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int key;
+    Node *left, *right;
+    Node(int k) : key(k), left(nullptr), right(nullptr) {}
+};
+
+Node* insert(Node* root, int k) {
+    if (!root) return new Node(k);
+    if (k &lt; root-&gt;key) root-&gt;left = insert(root-&gt;left, k);
+    else if (k &gt; root-&gt;key) root-&gt;right = insert(root-&gt;right, k);
+    return root;
+}
+
+bool search(Node* root, int k) {
+    if (!root) return false;
+    if (root-&gt;key == k) return true;
+    return k &lt; root-&gt;key ? search(root-&gt;left, k) : search(root-&gt;right, k);
+}
+
+Node* minNode(Node* root) {
+    while (root &amp;&amp; root-&gt;left) root = root-&gt;left;
+    return root;
+}
+
+Node* deleteNode(Node* root, int k) {
+    if (!root) return root;
+    if (k &lt; root-&gt;key) root-&gt;left = deleteNode(root-&gt;left, k);
+    else if (k &gt; root-&gt;key) root-&gt;right = deleteNode(root-&gt;right, k);
+    else {
+        if (!root-&gt;left) { Node* t = root-&gt;right; delete root; return t; }
+        if (!root-&gt;right) { Node* t = root-&gt;left; delete root; return t; }
+        Node* t = minNode(root-&gt;right);
+        root-&gt;key = t-&gt;key;
+        root-&gt;right = deleteNode(root-&gt;right, t-&gt;key);
+    }
+    return root;
+}
+
+void inorder(Node* root) {
+    if (root) { inorder(root-&gt;left); cout &lt;&lt; root-&gt;key &lt;&lt; &quot; &quot;; inorder(root-&gt;right); }
+}
+int height(Node* root) {
+    if (!root) return 0;
+    int l = height(root-&gt;left), r = height(root-&gt;right);
+    return 1 + (l &gt; r ? l : r);
+}
+
+int main() {
+    Node* root = nullptr;
+    int n, x, key;
+    cout &lt;&lt; &quot;How many values? &quot;;
+    cin &gt;&gt; n;
+    cout &lt;&lt; &quot;Enter values: &quot;;
+    while (n--) { cin &gt;&gt; x; root = insert(root, x); }
+
+    cout &lt;&lt; &quot;Inorder: &quot;; inorder(root); cout &lt;&lt; endl;
+    cout &lt;&lt; &quot;Height (nodes on longest path): &quot; &lt;&lt; height(root) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Search key: &quot;; cin &gt;&gt; key;
+    cout &lt;&lt; (search(root, key) ? &quot;Found\\n&quot; : &quot;Not found\\n&quot;);
+    cout &lt;&lt; &quot;Key to delete: &quot;; cin &gt;&gt; key;
+    root = deleteNode(root, key);
+    cout &lt;&lt; &quot;Inorder after deletion: &quot;; inorder(root); cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+</section>
+<section class="practical" id="p9" data-search="dfs &amp; bfs using adjacency matrix and list unit 6 · group f">
+ <div class="card-head"><span class="num">PRACTICAL 09</span><span class="unit">Unit 6 · Group F</span></div>
+ <h2>DFS &amp; BFS using Adjacency Matrix and List</h2>
+ <p class="aim"><b>Aim:</b> Represent a graph using adjacency matrix and adjacency list, and perform Depth First Search (DFS) and Breadth First Search (BFS).</p>
+ <div class="grid">
+  <div class="pane"><h3>Algorithm</h3><ol><li>Read vertices and edges; create both representations.</li><li>DFS: mark vertex visited, print it, recursively visit each unvisited neighbour.</li><li>BFS: mark start visited and enqueue; repeatedly dequeue, print, and enqueue unvisited neighbours.</li><li>Run traversals from the selected start vertex.</li></ol>
+  <h3>Complexity</h3><p>Adjacency list: DFS/BFS O(V+E). Matrix-based neighbour scan: O(V²).</p></div>
+  <div class="pane"><h3>Sample Output</h3><pre class="output">Vertices and edges: 5 4
+Enter edges: 0 1, 0 2, 1 3, 2 4
+Adjacency Matrix: (5 x 5 matrix)
+Adjacency List:
+0: 1 2
+1: 0 3
+2: 0 4
+3: 1
+4: 2
+Start vertex: 0
+DFS: 0 1 3 2 4
+BFS: 0 1 2 3 4</pre></div>
+ </div>
+ <div class="code-head"><h3>Complete C++ Program</h3><button class="copy" onclick="copyCode(this)">Copy code</button></div>
+ <pre class="code"><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+void dfs(int v, vector&lt;vector&lt;int&gt;&gt;&amp; adj, vector&lt;bool&gt;&amp; vis) {
+    vis[v] = true;
+    cout &lt;&lt; v &lt;&lt; &quot; &quot;;
+    for (int u : adj[v])
+        if (!vis[u]) dfs(u, adj, vis);
+}
+
+void bfs(int start, vector&lt;vector&lt;int&gt;&gt;&amp; adj) {
+    vector&lt;bool&gt; vis(adj.size(), false);
+    queue&lt;int&gt; q;
+    vis[start] = true; q.push(start);
+    while (!q.empty()) {
+        int v = q.front(); q.pop();
+        cout &lt;&lt; v &lt;&lt; &quot; &quot;;
+        for (int u : adj[v])
+            if (!vis[u]) { vis[u] = true; q.push(u); }
+    }
+}
+
+int main() {
+    int vertices, edges;
+    cout &lt;&lt; &quot;Vertices and edges: &quot;;
+    cin &gt;&gt; vertices &gt;&gt; edges;
+    vector&lt;vector&lt;int&gt;&gt; adj(vertices), matrix(vertices, vector&lt;int&gt;(vertices, 0));
+
+    cout &lt;&lt; &quot;Enter edges (u v), using vertices 0 to &quot; &lt;&lt; vertices-1 &lt;&lt; &quot;:\\n&quot;;
+    for (int i = 0; i &lt; edges; i++) {
+        int u, v; cin &gt;&gt; u &gt;&gt; v;
+        adj[u].push_back(v); adj[v].push_back(u);
+        matrix[u][v] = matrix[v][u] = 1; // undirected graph
+    }
+
+    cout &lt;&lt; &quot;\\nAdjacency Matrix:\\n&quot;;
+    for (auto row : matrix) {
+        for (int val : row) cout &lt;&lt; val &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+
+    cout &lt;&lt; &quot;\\nAdjacency List:\\n&quot;;
+    for (int i = 0; i &lt; vertices; i++) {
+        cout &lt;&lt; i &lt;&lt; &quot;: &quot;;
+        for (int v : adj[i]) cout &lt;&lt; v &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+
+    int start;
+    cout &lt;&lt; &quot;Start vertex: &quot;; cin &gt;&gt; start;
+    vector&lt;bool&gt; visited(vertices, false);
+    cout &lt;&lt; &quot;DFS: &quot;; dfs(start, adj, visited);
+    cout &lt;&lt; &quot;\\nBFS: &quot;; bfs(start, adj);
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre>
+</section><div class="empty" id="empty">No practical matches your search.</div></main>
+<footer>DSA Practical Lab · C++ programs · Practice, understand, and write them yourself.</footer>
+<script>
+function copyCode(btn){const code=btn.closest('section').querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.innerText='Copied!';setTimeout(()=>btn.innerText='Copy code',1300)})}
+function filterCards(){let q=document.getElementById('search').value.toLowerCase();let n=0;document.querySelectorAll('.practical').forEach(c=>{let ok=c.dataset.search.includes(q)||c.innerText.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+function toggleAll(open){document.querySelectorAll('.practical').forEach(c=>c.style.display='')} 
+</script></body></html>
