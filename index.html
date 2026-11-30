@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Practical Lab | Python</title>
+<meta name="description" content="DSA practical programs, algorithms, Python code, sample outputs and complexity notes.">
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--text:#edf2ff;--muted:#a8b4ce;--accent:#78a9ff;--accent2:#9c88ff;--border:#26334c;--green:#76e0b0;--code:#080d18;--shadow:0 18px 45px #0003}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1a2750 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:var(--accent)}.wrap{max-width:1150px;margin:auto;padding:24px}.hero{padding:48px 0 24px}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:12px 0}.hero p{max-width:700px;color:var(--muted);font-size:1.1rem}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.stat{border:1px solid var(--border);background:#ffffff08;padding:9px 15px;border-radius:999px;color:var(--muted)}.stat b{color:var(--text)}.toolbar{position:sticky;top:0;z-index:10;display:flex;gap:10px;padding:12px 0;background:#0b1020e8;backdrop-filter:blur(12px)}input{flex:1;min-width:0;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:12px 15px;border-radius:12px;font:inherit;outline:none}input:focus{border-color:var(--accent)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 24px}.filter{border:1px solid var(--border);background:var(--panel);color:var(--muted);padding:8px 12px;border-radius:999px;cursor:pointer}.filter.active{background:#263d68;color:#fff;border-color:#5279b8}.grid{display:grid;grid-template-columns:1fr;gap:18px}.card{background:linear-gradient(145deg,var(--panel),#10172a);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}.cardhead{padding:20px 22px;display:flex;gap:15px;align-items:flex-start}.num{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#315b9b,#735ed1);font-weight:800}.cardhead h2{font-size:1.22rem;margin:0 0 4px}.cardhead p{margin:0;color:var(--muted)}.unit{font-size:.75rem;color:var(--green);font-weight:700;letter-spacing:.06em}.content{padding:0 22px 22px}.content h3{font-size:1rem;margin:18px 0 7px;color:#cbd8f6}.content ul,.content ol{margin:6px 0;padding-left:22px;color:var(--muted)}.codewrap{position:relative;margin-top:12px}.codewrap pre{margin:0;background:var(--code);border:1px solid #27344a;border-radius:13px;padding:17px;overflow:auto;color:#d8e4ff;font-size:.88rem;line-height:1.5;tab-size:4}.copy{position:absolute;right:9px;top:9px;background:#263652;border:1px solid #405578;color:white;border-radius:8px;padding:6px 10px;cursor:pointer}.copy:hover{background:#38537b}.output{background:#0a1320;border-left:3px solid var(--green);padding:10px 14px;border-radius:8px;color:#d6f5e5;white-space:pre-wrap;font-family:ui-monospace,monospace;font-size:.9rem}.complexity{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#202c43;border:1px solid var(--border);padding:5px 9px;border-radius:8px;font-size:.82rem;color:var(--muted)}.note{color:var(--muted);font-size:.92rem}.empty{display:none;text-align:center;color:var(--muted);padding:35px}.footer{border-top:1px solid var(--border);margin-top:40px;padding:24px 0;color:var(--muted);font-size:.9rem}.toplink{position:fixed;bottom:18px;right:18px;border:1px solid var(--border);background:var(--panel2);padding:10px 14px;border-radius:12px;text-decoration:none;box-shadow:var(--shadow)}@media(min-width:850px){.grid{grid-template-columns:1fr 1fr}.card:last-child:nth-child(odd){grid-column:1/-1}}@media(max-width:600px){.wrap{padding:16px}.hero{padding-top:30px}.toolbar{padding:8px 0}.cardhead,.content{padding-left:16px;padding-right:16px}.cardhead{padding-top:16px}.codewrap pre{font-size:.8rem;padding:14px}}
+</style>
+</head>
+<body><div class="wrap" id="top">
+<header class="hero"><div class="eyebrow">Computer Engineering · DSA Lab</div><h1>DSA Practical Lab</h1><p>All practical programs in one place. Understand the algorithm, revise the logic, copy the Python code, and prepare for your viva.</p><div class="stats"><span class="stat"><b>9</b> practicals</span><span class="stat"><b>6</b> units</span><span class="stat"><b>Python</b> implementation</span></div></header>
+<div class="toolbar"><input id="search" type="search" placeholder="Search practicals (e.g. stack, BFS, sort)…" aria-label="Search practicals"></div>
+<div class="filters"><button class="filter active" data-unit="all">All</button><button class="filter" data-unit="1">Unit 1</button><button class="filter" data-unit="2">Unit 2</button><button class="filter" data-unit="3">Unit 3</button><button class="filter" data-unit="4">Unit 4</button><button class="filter" data-unit="5">Unit 5</button><button class="filter" data-unit="6">Unit 6</button></div>
+<main class="grid" id="cards">
+<article class="card" data-unit="1" data-search="reverse number n time module manual time space complexity"><div class="cardhead"><div class="num">01</div><div><div class="unit">UNIT 1 · GROUP A</div><h2>Reverse a Number & Measure Time</h2><p>Reverse the digits of an integer; compare measured execution time and discuss complexity.</p></div></div><div class="content"><h3>Aim</h3><p>Reverse an integer and measure program execution time using Python's <code>time</code> module.</p><h3>Algorithm</h3><ol><li>Read an integer and preserve its sign.</li><li>Repeatedly take the last digit using modulo 10.</li><li>Append that digit to the reversed number and remove it using integer division.</li><li>Measure the start and end times; calculate elapsed time.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>import time
+
+n = int(input("Enter a number: "))
+start = time.perf_counter()
+
+sign = -1 if n &lt; 0 else 1
+num = abs(n)
+reverse = 0
+while num &gt; 0:
+    digit = num % 10
+    reverse = reverse * 10 + digit
+    num //= 10
+
+reverse *= sign
+end = time.perf_counter()
+print("Reverse:", reverse)
+print("Execution time:", end - start, "seconds")</code></pre></div><h3>Sample output</h3><div class="output">Enter a number: 12340
+Reverse: 4321
+Execution time: (measured value) seconds</div><h3>Complexity</h3><div class="complexity"><span class="pill">Time: O(d) — d digits</span><span class="pill">Space: O(1)</span></div><p class="note">Manual complexity: count how many times the loop executes (one iteration per digit). Time module measures actual runtime, which varies by machine.</p></div></article>
+<article class="card" data-unit="2" data-search="selection sort passes complexity sorting"><div class="cardhead"><div class="num">02</div><div><div class="unit">UNIT 2 · GROUP B(1)</div><h2>Selection Sort with Passes</h2><p>Sort an array and display each pass.</p></div></div><div class="content"><h3>Aim</h3><p>Sort elements in ascending order using Selection Sort and show the array after every pass.</p><h3>Algorithm</h3><ol><li>Assume the first unsorted element is minimum.</li><li>Scan the remaining unsorted part to find the actual minimum.</li><li>Swap it with the first unsorted position.</li><li>Repeat for each position and display every pass.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>arr = list(map(int, input("Enter elements: ").split()))
+n = len(arr)
+
+for i in range(n - 1):
+    min_index = i
+    for j in range(i + 1, n):
+        if arr[j] &lt; arr[min_index]:
+            min_index = j
+    arr[i], arr[min_index] = arr[min_index], arr[i]
+    print(f"Pass {i + 1}: {arr}")
+
+print("Sorted array:", arr)</code></pre></div><h3>Sample output</h3><div class="output">Enter elements: 64 25 12 22 11
+Pass 1: [11, 25, 12, 22, 64]
+Pass 2: [11, 12, 25, 22, 64]
+Pass 3: [11, 12, 22, 25, 64]
+Pass 4: [11, 12, 22, 25, 64]
+Sorted array: [11, 12, 22, 25, 64]</div><h3>Complexity</h3><div class="complexity"><span class="pill">Time: O(n²)</span><span class="pill">Space: O(1) auxiliary</span></div><p class="note">Selection sort performs n−1 passes. Comparisons are roughly n(n−1)/2, even if the input is already sorted.</p></div></article>
+<article class="card" data-unit="2" data-search="hash table division modulo method insert collision linear probing"><div class="cardhead"><div class="num">03</div><div><div class="unit">UNIT 2 · GROUP B(2)</div><h2>Hash Table — Division Method</h2><p>Insert keys using h(key) = key mod table size.</p></div></div><div class="content"><h3>Aim</h3><p>Insert numbers into a hash table using the division method and handle collisions using linear probing.</p><h3>Algorithm</h3><ol><li>Choose table size m.</li><li>Compute index = key % m.</li><li>If occupied, move to next index (wrapping around) until an empty slot is found.</li><li>Insert the key; report if table is full.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>size = int(input("Enter table size: "))
+table = [None] * size
+keys = list(map(int, input("Enter keys: ").split()))
+
+for key in keys:
+    index = key % size
+    start = index
+    while table[index] is not None:
+        index = (index + 1) % size
+        if index == start:
+            print("Table full; cannot insert", key)
+            break
+    else:
+        table[index] = key
+        print(f"Inserted {key} at index {index}")
+
+print("Hash table:", table)</code></pre></div><h3>Sample output</h3><div class="output">Enter table size: 7
+Enter keys: 10 20 15
+Inserted 10 at index 3
+Inserted 20 at index 6
+Inserted 15 at index 1
+Hash table: [None, 15, None, 10, None, None, 20]</div><h3>Complexity</h3><div class="complexity"><span class="pill">Average insertion: O(1)</span><span class="pill">Worst: O(n)</span><span class="pill">Space: O(m)</span></div><p class="note">Linear probing is one collision-resolution technique. If every slot is occupied, the program detects a full cycle.</p></div></article>
+<article class="card" data-unit="3" data-search="infix postfix expression stack evaluate precedence parentheses"><div class="cardhead"><div class="num">04</div><div><div class="unit">UNIT 3 · GROUP C(1)</div><h2>Infix to Postfix & Evaluation</h2><p>Convert an expression using a stack, then evaluate the postfix expression.</p></div></div><div class="content"><h3>Aim</h3><p>Convert infix notation to postfix notation and evaluate it. This version supports single-digit operands and +, −, *, /, parentheses.</p><h3>Algorithm</h3><ol><li>Operands go directly to output.</li><li>Push '('; when ')' arrives, pop until '('.</li><li>For operators, pop operators of higher/equal precedence, then push current.</li><li>Pop remaining operators; evaluate postfix using an operand stack.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>def precedence(op):
+    return 1 if op in "+-" else 2
+
+def infix_to_postfix(expr):
+    stack, output = [], []
+    for ch in expr.replace(" ", ""):
+        if ch.isdigit():
+            output.append(ch)
+        elif ch == "(":
+            stack.append(ch)
+        elif ch == ")":
+            while stack and stack[-1] != "(":
+                output.append(stack.pop())
+            stack.pop()  # discard '('
+        else:
+            while stack and stack[-1] != "(" and precedence(stack[-1]) &gt;= precedence(ch):
+                output.append(stack.pop())
+            stack.append(ch)
+    while stack:
+        output.append(stack.pop())
+    return " ".join(output)
+
+def evaluate_postfix(postfix):
+    stack = []
+    for token in postfix.split():
+        if token.isdigit():
+            stack.append(int(token))
+        else:
+            b, a = stack.pop(), stack.pop()
+            if token == "+": stack.append(a + b)
+            elif token == "-": stack.append(a - b)
+            elif token == "*": stack.append(a * b)
+            elif token == "/": stack.append(a / b)
+    return stack[-1]
+
+expression = input("Enter infix expression: ")
+postfix = infix_to_postfix(expression)
+print("Postfix:", postfix)
+print("Result:", evaluate_postfix(postfix))</code></pre></div><h3>Sample output</h3><div class="output">Enter infix expression: (2+3)*4
+Postfix: 2 3 + 4 *
+Result: 20</div><h3>Complexity</h3><div class="complexity"><span class="pill">Conversion: O(n)</span><span class="pill">Evaluation: O(n)</span><span class="pill">Space: O(n)</span></div><p class="note">For this beginner implementation, operands are single-digit and division returns a floating-point value.</p></div></article>
+<article class="card" data-unit="3" data-search="priority queue array highest priority insert lowest priority delete"><div class="cardhead"><div class="num">05</div><div><div class="unit">UNIT 3 · GROUP C(2)</div><h2>Priority Queue Using Array</h2><p>Insert by priority; delete the lowest-priority item (largest priority number).</p></div></div><div class="content"><h3>Aim</h3><p>Implement a priority queue using an array. Smaller priority value means higher priority; deletion removes the lowest-priority item.</p><h3>Algorithm</h3><ol><li>Store each item as (value, priority).</li><li>Insert by appending to array.</li><li>For deletion, find the item with the largest priority value.</li><li>Remove and return it.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>pq = []  # (item, priority)
+
+def insert(item, priority):
+    pq.append((item, priority))
+    print("Inserted:", item, "priority:", priority)
+
+def delete_lowest_priority():
+    if not pq:
+        print("Priority queue is empty")
+        return
+    index = max(range(len(pq)), key=lambda i: pq[i][1])
+    removed = pq.pop(index)
+    print("Deleted:", removed)
+
+def display():
+    print("Queue:", pq)
+
+insert("A", 2)
+insert("B", 1)
+insert("C", 4)
+display()
+delete_lowest_priority()
+display()</code></pre></div><h3>Sample output</h3><div class="output">Inserted: A priority: 2
+Inserted: B priority: 1
+Inserted: C priority: 4
+Queue: [('A', 2), ('B', 1), ('C', 4)]
+Deleted: ('C', 4)
+Queue: [('A', 2), ('B', 1)]</div><h3>Complexity</h3><div class="complexity"><span class="pill">Insert: O(1)</span><span class="pill">Delete: O(n)</span><span class="pill">Space: O(n)</span></div><p class="note">If your teacher defines the largest numeric priority as the highest priority, reverse the comparison in the delete function.</p></div></article>
+<article class="card" data-unit="4" data-search="singly linked list search location node"><div class="cardhead"><div class="num">06</div><div><div class="unit">UNIT 4 · GROUP D(1)</div><h2>Search in Singly Linked List</h2><p>Find a key and display its position.</p></div></div><div class="content"><h3>Aim</h3><p>Create a singly linked list and search for an element, displaying its 1-based location.</p><h3>Algorithm</h3><ol><li>Create nodes and link them together.</li><li>Start at head with position 1.</li><li>Compare each node's data with key.</li><li>If matched, print position; otherwise move to next until end.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+    def append(self, data):
+        new = Node(data)
+        if self.head is None:
+            self.head = new
+            return
+        current = self.head
+        while current.next:
+            current = current.next
+        current.next = new
+    def search(self, key):
+        current, position = self.head, 1
+        while current:
+            if current.data == key:
+                print(f"Found at position {position}")
+                return
+            current = current.next
+            position += 1
+        print("Element not found")
+
+ll = LinkedList()
+for value in map(int, input("Enter list values: ").split()):
+    ll.append(value)
+key = int(input("Search value: "))
+ll.search(key)</code></pre></div><h3>Sample output</h3><div class="output">Enter list values: 10 20 30 40
+Search value: 30
+Found at position 3</div><h3>Complexity</h3><div class="complexity"><span class="pill">Search: O(n)</span><span class="pill">Space: O(1)</span></div></div></article>
+<article class="card" data-unit="4" data-search="doubly linked list delete beginning position end"><div class="cardhead"><div class="num">07</div><div><div class="unit">UNIT 4 · GROUP D(2)</div><h2>Delete from Doubly Linked List</h2><p>Delete at beginning, a given position, or end.</p></div></div><div class="content"><h3>Aim</h3><p>Perform deletion operations on a doubly linked list and display the updated list.</p><h3>Algorithm</h3><ol><li>Each node has previous and next links.</li><li>Beginning: move head to head.next and set new head.prev to None.</li><li>Position: locate node; reconnect previous and next nodes.</li><li>End: traverse to last node and set previous.next to None.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>class Node:
+    def __init__(self, data):
+        self.data = data
+        self.prev = self.next = None
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = None
+    def append(self, data):
+        node = Node(data)
+        if not self.head:
+            self.head = node
+            return
+        cur = self.head
+        while cur.next:
+            cur = cur.next
+        cur.next = node
+        node.prev = cur
+    def delete_beginning(self):
+        if not self.head: return
+        self.head = self.head.next
+        if self.head: self.head.prev = None
+    def delete_position(self, pos):
+        if pos &lt; 1 or not self.head: return
+        cur = self.head
+        for _ in range(pos - 1):
+            if not cur: return
+            cur = cur.next
+        if not cur: return
+        if cur.prev: cur.prev.next = cur.next
+        else: self.head = cur.next
+        if cur.next: cur.next.prev = cur.prev
+    def delete_end(self):
+        if not self.head: return
+        cur = self.head
+        while cur.next: cur = cur.next
+        if cur.prev: cur.prev.next = None
+        else: self.head = None
+    def display(self):
+        cur = self.head
+        while cur:
+            print(cur.data, end=" &lt;-&gt; " if cur.next else "\n")
+            cur = cur.next
+
+ll = DoublyLinkedList()
+for x in [10, 20, 30, 40]: ll.append(x)
+ll.display()
+ll.delete_beginning(); print("After beginning deletion:"); ll.display()
+ll.delete_position(2); print("After position 2 deletion:"); ll.display()
+ll.delete_end(); print("After end deletion:"); ll.display()</code></pre></div><h3>Sample output</h3><div class="output">10 &lt;-&gt; 20 &lt;-&gt; 30 &lt;-&gt; 40
+After beginning deletion:
+20 &lt;-&gt; 30 &lt;-&gt; 40
+After position 2 deletion:
+20 &lt;-&gt; 40
+After end deletion:
+20</div><h3>Complexity</h3><div class="complexity"><span class="pill">Beginning deletion: O(1)</span><span class="pill">Position/end: O(n) traversal</span><span class="pill">Space: O(1) extra</span></div></div></article>
+<article class="card" data-unit="5" data-search="binary search tree bst insert delete search longest path height"><div class="cardhead"><div class="num">08</div><div><div class="unit">UNIT 5 · GROUP E</div><h2>Binary Search Tree Operations</h2><p>Insert, search, delete, and find longest path (height).</p></div></div><div class="content"><h3>Aim</h3><p>Construct a BST and perform insertion, searching, deletion, and height calculation.</p><h3>Algorithm</h3><ol><li>For insert/search: compare key with node; move left if smaller, right if larger.</li><li>For delete: handle leaf, one-child, or two-child node.</li><li>For two children, replace with inorder successor (minimum in right subtree).</li><li>Height is 1 + maximum height of left and right subtrees (empty tree = 0).</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = self.right = None
+
+def insert(root, key):
+    if root is None: return Node(key)
+    if key &lt; root.key: root.left = insert(root.left, key)
+    elif key &gt; root.key: root.right = insert(root.right, key)
+    return root
+
+def search(root, key):
+    if root is None or root.key == key: return root
+    return search(root.left, key) if key &lt; root.key else search(root.right, key)
+
+def min_node(root):
+    while root.left: root = root.left
+    return root
+
+def delete(root, key):
+    if root is None: return None
+    if key &lt; root.key: root.left = delete(root.left, key)
+    elif key &gt; root.key: root.right = delete(root.right, key)
+    else:
+        if not root.left: return root.right
+        if not root.right: return root.left
+        successor = min_node(root.right)
+        root.key = successor.key
+        root.right = delete(root.right, successor.key)
+    return root
+
+def height(root):
+    if root is None: return 0
+    return 1 + max(height(root.left), height(root.right))
+
+def inorder(root):
+    if root:
+        inorder(root.left); print(root.key, end=" "); inorder(root.right)
+
+root = None
+for x in [50, 30, 70, 20, 40, 60, 80]: root = insert(root, x)
+print("Inorder:", end=" "); inorder(root); print()
+key = 40
+print("Search", key, ":", "Found" if search(root, key) else "Not found")
+root = delete(root, 30)
+print("After deleting 30:", end=" "); inorder(root); print()
+print("Longest path / height (nodes):", height(root))</code></pre></div><h3>Sample output</h3><div class="output">Inorder: 20 30 40 50 60 70 80
+Search 40 : Found
+After deleting 30: 20 40 50 60 70 80
+Longest path / height (nodes): 3</div><h3>Complexity</h3><div class="complexity"><span class="pill">Average ops: O(log n)</span><span class="pill">Worst ops: O(n)</span><span class="pill">Height: O(n)</span></div><p class="note">BST height is measured here in number of nodes along the longest root-to-leaf path. Some textbooks measure edges (height would be nodes − 1).</p></div></article>
+<article class="card" data-unit="6" data-search="dfs bfs graph adjacency matrix adjacency list college landmarks"><div class="cardhead"><div class="num">09</div><div><div class="unit">UNIT 6 · GROUP F</div><h2>DFS & BFS Traversal</h2><p>Traverse a graph represented by an adjacency matrix and adjacency list.</p></div></div><div class="content"><h3>Aim</h3><p>Implement Depth First Search and Breadth First Search for a graph. The sample graph uses landmark labels; replace them with your college locations.</p><h3>Algorithm</h3><ol><li>Represent graph as adjacency list or matrix.</li><li>DFS: visit node, recursively visit each unvisited neighbour.</li><li>BFS: use a queue; visit neighbours level by level.</li><li>Start from a selected node and avoid revisiting nodes.</li></ol><div class="codewrap"><button class="copy">Copy code</button><pre><code>from collections import deque
+
+# Example landmarks: Gate, Library, Canteen, Main Building
+vertices = ["Gate", "Library", "Canteen", "Main Building"]
+graph = {
+    "Gate": ["Library", "Canteen"],
+    "Library": ["Gate", "Main Building"],
+    "Canteen": ["Gate", "Main Building"],
+    "Main Building": ["Library", "Canteen"]
+}
+
+def dfs(graph, start):
+    visited, order = set(), []
+    def visit(v):
+        visited.add(v); order.append(v)
+        for neighbour in graph[v]:
+            if neighbour not in visited: visit(neighbour)
+    visit(start)
+    return order
+
+def bfs(graph, start):
+    visited = {start}
+    queue = deque([start])
+    order = []
+    while queue:
+        v = queue.popleft(); order.append(v)
+        for neighbour in graph[v]:
+            if neighbour not in visited:
+                visited.add(neighbour); queue.append(neighbour)
+    return order
+
+start = "Gate"
+print("DFS:", dfs(graph, start))
+print("BFS:", bfs(graph, start))
+
+# Adjacency matrix representation
+matrix = [[0 for _ in vertices] for _ in vertices]
+for i, v in enumerate(vertices):
+    for neighbour in graph[v]:
+        matrix[i][vertices.index(neighbour)] = 1
+print("Adjacency matrix:")
+for row in matrix: print(row)</code></pre></div><h3>Sample output</h3><div class="output">DFS: ['Gate', 'Library', 'Main Building', 'Canteen']
+BFS: ['Gate', 'Library', 'Canteen', 'Main Building']
+Adjacency matrix:
+[0, 1, 1, 0]
+[1, 0, 0, 1]
+[1, 0, 0, 1]
+[0, 1, 1, 0]</div><h3>Complexity</h3><div class="complexity"><span class="pill">Adjacency list: O(V + E)</span><span class="pill">Adjacency matrix: O(V²)</span><span class="pill">Space: O(V + E) list</span></div><p class="note">Traversal order depends on the order of neighbours in the representation. This demo includes both adjacency-list traversal and matrix construction.</p></div></article>
+</main><div class="empty" id="empty">No practical matches your search. Try a different keyword.</div>
+<footer class="footer">Made for practical revision · Keep practicing, not just copying ✨<br>Code is intended for Python 3. Run each practical separately in your IDE.</footer></div><a class="toplink" href="#top">↑ Top</a>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], filters=[...document.querySelectorAll('.filter')];let unit='all';function update(){let q=search.value.toLowerCase().trim(),visible=0;cards.forEach(c=>{let okUnit=unit==='all'||c.dataset.unit===unit,okText=(c.dataset.search+' '+c.innerText).toLowerCase().includes(q),show=okUnit&&okText;c.style.display=show?'':'none';if(show)visible++});document.getElementById('empty').style.display=visible?'none':'block'}search.addEventListener('input',update);filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));b.classList.add('active');unit=b.dataset.unit;update()}));document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const code=b.nextElementSibling.innerText;try{await navigator.clipboard.writeText(code);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy code',1500)}catch{b.textContent='Select code to copy'}}));
+</script></body></html>
